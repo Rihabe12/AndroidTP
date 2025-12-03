@@ -1,118 +1,184 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/root"
-    android:orientation="vertical"
-    android:padding="24dp"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF"
-    android:gravity="center">
-    <!-- Titre -->
-    <TextView
-        android:id="@+id/tvTitle"
+    android:fillViewport="true"> <!-- Remplit le viewport pour centrer verticalement -->
+
+    <LinearLayout
+        android:id="@+id/root"
+        android:orientation="vertical"
+        android:padding="24dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Math Quiz"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:textColor="#1E88E5"
+        android:layout_height="match_parent"
         android:gravity="center"
-        android:paddingBottom="32dp" />
+        android:baselineAligned="false">
+        <!-- Titre -->
 
-    <!-- Nombres avec opération -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:padding="16dp"
-        android:background="#F0F0F0">
+        <!-- Score -->
 
         <TextView
-            android:id="@+id/tvNumber1"
-            android:layout_width="wrap_content"
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="---"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:padding="16dp"
-            android:gravity="center" />
+            android:gravity="center"
+            android:paddingBottom="16dp"
+            android:text="Math Quiz"
+            android:textColor="#1E88E5"
+            android:textSize="32sp"
+            android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/tvOperation"
+            android:id="@+id/tvScore"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text=""
+            android:text="Score : 0"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1E88E5"
+            android:gravity="center"
+            android:paddingBottom="16dp"/>
+
+        <!-- Niveau -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingBottom="16dp">
+
+            <Button
+                android:id="@+id/btnEasy"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:backgroundTint="#4CAF50"
+                android:text="Facile"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:backgroundTint="#FFC107"
+                android:text="Moyen"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnHard"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:backgroundTint="#F44336"
+                android:text="Difficile"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- Nombres avec opération -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="16dp"
+            android:background="#F0F0F0">
+
+            <TextView
+                android:id="@+id/tvNumber1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="---"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:padding="16dp"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/tvOperation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:padding="16dp"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/tvNumber2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="---"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:padding="16dp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- Résultat -->
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Résultat = ?"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:padding="16dp"
+            android:textColor="#1565C0"
+            android:paddingVertical="16dp"
             android:gravity="center" />
 
-        <TextView
-            android:id="@+id/tvNumber2"
+        <!-- Boutons d'opération -->
+
+        <!-- Bouton Générer -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="---"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:padding="16dp"
-            android:gravity="center" />
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingBottom="16dp">
+
+            <Button
+                android:id="@+id/btnPlus"
+                android:layout_width="80dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#1E88E5"
+                android:text="+"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnMinus"
+                android:layout_width="80dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:backgroundTint="#1E88E5"
+                android:text="−"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnMultiply"
+                android:layout_width="80dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#1E88E5"
+                android:text="×"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnGenerate"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="Générer"
+            android:backgroundTint="#FFB300"
+            android:textColor="#FFFFFF" />
+
+        <!-- Historique -->
+        <TextView
+            android:id="@+id/tvHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="16dp"
+            android:scrollbars="vertical"
+            android:text="Historique :"
+            android:textSize="16sp" />
     </LinearLayout>
-
-    <!-- Résultat -->
-    <TextView
-        android:id="@+id/tvResult"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Résultat = "
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="#1565C0"
-        android:paddingVertical="16dp"
-        android:gravity="center" />
-
-    <!-- Boutons d'opération -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:paddingBottom="24dp">
-
-        <Button
-            android:id="@+id/btnPlus"
-            android:layout_width="80dp"
-            android:layout_height="48dp"
-            android:text="+"
-            android:backgroundTint="#1E88E5"
-            android:textColor="#FFFFFF" />
-
-        <Button
-            android:id="@+id/btnMinus"
-            android:layout_width="80dp"
-            android:layout_height="48dp"
-            android:text="−"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:backgroundTint="#1E88E5"
-            android:textColor="#FFFFFF" />
-
-        <Button
-            android:id="@+id/btnMultiply"
-            android:layout_width="80dp"
-            android:layout_height="48dp"
-            android:text="×"
-            android:backgroundTint="#1E88E5"
-            android:textColor="#FFFFFF" />
-    </LinearLayout>
-
-    <!-- Bouton Générer -->
-    <Button
-        android:id="@+id/btnGenerate"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:text="Générer"
-        android:backgroundTint="#FFB300"
-        android:textColor="#FFFFFF" />
-
-</LinearLayout>
+</ScrollView>
